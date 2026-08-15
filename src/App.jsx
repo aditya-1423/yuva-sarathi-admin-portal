@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -18,14 +18,14 @@ import "./index.css";
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
 
       <div className="app">
 
-        {/* ================= SIDEBAR ================= */}
+        {/* SIDEBAR */}
         <Sidebar />
 
-        {/* ================= MAIN AREA ================= */}
+        {/* MAIN AREA */}
         <div className="main">
 
           {/* TOP NAVBAR */}
@@ -98,7 +98,7 @@ function App() {
 
       </div>
 
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
