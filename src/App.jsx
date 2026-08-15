@@ -15,23 +15,46 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 
 import "./index.css";
+import { useState } from "react";
 
 function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const openSidebar = () => {
+    setSidebarOpen(true);
+  };
+
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
+
   return (
     <HashRouter>
-
       <div className="app">
 
+        {/* MOBILE OVERLAY */}
+        {sidebarOpen && (
+          <div
+            className="sidebar-overlay"
+            onClick={closeSidebar}
+          />
+        )}
+
         {/* SIDEBAR */}
-        <Sidebar />
+        <Sidebar
+          isOpen={sidebarOpen}
+          onClose={closeSidebar}
+        />
 
         {/* MAIN AREA */}
         <div className="main">
 
-          {/* TOP NAVBAR */}
-          <Navbar />
+          {/* NAVBAR */}
+          <Navbar
+            onMenuClick={openSidebar}
+          />
 
-          {/* PAGE CONTENT */}
+          {/* CONTENT */}
           <main className="content">
 
             <Routes>
@@ -97,7 +120,6 @@ function App() {
         </div>
 
       </div>
-
     </HashRouter>
   );
 }
